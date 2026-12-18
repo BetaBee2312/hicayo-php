@@ -393,13 +393,12 @@ const dropToy = () => {
     elements.collectionArrow.classList.add('active')
 
     // 🎁 REWARD FLOW (safe zone)
-    fetchRewardFromDB().then(reward => {
-      if (reward) {
-        showRewardAlert(reward)
-      } else {
-        Swal.fire('Oops', 'Hadiah habis 😭', 'warning')
-      }
-    })
+    fetchRewardFromDB()
+      .then(showRewardAlert)
+      .catch(error => {
+        console.error('Gagal mengambil hadiah:', error)
+        Swal.fire('Oops', error.message || 'Hadiah gagal diklaim', 'warning')
+      })
 
     settings.targetToy = null
   }
@@ -546,20 +545,26 @@ const handleSpaceDrop = () => {
 const GAME_ID = Number(window.GAME_ID || 0)
 
 const fetchRewardFromDB = async () => {
-  if (!GAME_ID) return null
+  if (!GAME_ID) throw new Error('ID permainan tidak valid')
+
+  const res = await fetch('claim-hadiah.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ id_permainan: String(GAME_ID) })
+  })
+
+  let result
   try {
-    const res = await fetch('claim-hadiah.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({ id_permainan: String(GAME_ID) })
-    })
-    const result = await res.json()
-    if (!res.ok || !result.success) throw new Error(result.message || 'Hadiah gagal diklaim')
-    return result.data
-  } catch (error) {
-    console.error('Gagal mengambil hadiah:', error)
-    return null
+    result = await res.json()
+  } catch {
+    throw new Error('Respons server tidak valid')
   }
+
+  if (!res.ok || !result.success) {
+    throw new Error(result.message || 'Hadiah gagal diklaim')
+  }
+
+  return result.data
 }
 
 const showRewardAlert = async reward => {
