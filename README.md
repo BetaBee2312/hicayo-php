@@ -3,7 +3,7 @@
 Claw Machine berbasis PHP dan MySQL dengan konfigurasi multi-cabang.
 
 ## Fitur
-- Dashboard membuat permainan dari judul dan nama cabang.
+- Dashboard membuat permainan dari judul dan nama cabang.\n- Permainan dapat dihapus bersama daftar hadiah dan riwayatnya.
 - Daftar hadiah dinamis dengan stok dan kategori umum/utama.
 - Satu mesin Claw Machine digunakan banyak cabang.
 - Hadiah dan stok diisolasi berdasarkan id_permainan.
