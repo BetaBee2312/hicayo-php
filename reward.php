@@ -3,7 +3,7 @@
  * LEGACY reward endpoint.
  * Aturan resmi streak sekarang disimpan per permainan di tb_permainan
  * dan diproses oleh claim-hadiah.php. File ini dipertahankan untuk kompatibilitas,
- * tetapi tidak boleh lagi mengecualikan voucher atau memakai batas 5 streak utama.
+ * tetapi tidak boleh lagi mengecualikan voucher atau memakai batas streak utama lama.
  */
 require 'config.php';
 header('Content-Type: application/json; charset=utf-8');
