@@ -64,9 +64,9 @@ try {
     $totalWeight = 0;
 
     while ($row = $result->fetch_assoc()) {
-        // Pertahankan bobot lama: voucher 5, utama lain 3, umum 1.
-        $isVoucher = stripos($row['nama_hadiah'], 'voucher') !== false;
-        $weight = $isVoucher ? 5 : (($row['kategori'] === 'utama') ? 3 : 1);
+        // Bobot kategori: hadiah utama 3, hadiah umum 1.
+        // Voucher tidak mendapat bobot khusus; kategori utama tetap dibatasi 3 streak.
+        $weight = ($row['kategori'] === 'utama') ? 3 : 1;
         $pool[] = ['row' => $row, 'weight' => $weight];
         $totalWeight += $weight;
     }
