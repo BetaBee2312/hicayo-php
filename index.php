@@ -430,6 +430,10 @@ function e($value) {
             .game-actions .btn {
                 width: 100%;
             }
+
+            .game-actions .delete-form {
+                width: 100%;
+            }
         }
 
         @media (max-width: 480px) {
