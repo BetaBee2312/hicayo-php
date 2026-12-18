@@ -568,7 +568,7 @@ function e($value) {
                                             <?= $game['status'] === 'aktif' ? 'AKTIF' : 'NONAKTIF' ?>
                                         </span>
                                         <a class="btn btn-warning btn-sm" href="game.php?id=<?= (int) $game['id_permainan'] ?>#editModal">Atur Hadiah</a>
-                                        <a class="btn btn-danger btn-sm" href="game.php?id=<?= (int) $game['id_permainan'] ?>">Mainkan</a>
+                                        <a class="btn btn-primary btn-sm" href="game.php?id=<?= (int) $game['id_permainan'] ?>">Mainkan</a>
                                     </div>
                                 </article>
                             <?php endforeach; ?>
