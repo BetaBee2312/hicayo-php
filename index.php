@@ -1,5 +1,11 @@
 <?php
+session_start();
 require 'config.php';
+
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 
 $games = [];
 $migrationReady = true;
@@ -351,6 +357,11 @@ function e($value) {
             gap: 6px;
         }
 
+        .delete-form {
+            display: inline-flex;
+            margin: 0;
+        }
+
         .status {
             display: inline-block;
             margin-bottom: 4px;
@@ -465,6 +476,16 @@ function e($value) {
             <div class="site-label">Pengelolaan permainan multi-cabang</div>
         </header>
 
+        <?php if (isset($_GET['deleted']) && $_GET['deleted'] === '1'): ?>
+            <div class="notice" style="border-color:#badbcc;background:#d1e7dd;color:#0f5132;">
+                Permainan beserta daftar hadiah dan riwayatnya berhasil dihapus.
+            </div>
+        <?php elseif (isset($_GET['delete_error'])): ?>
+            <div class="notice">
+                Permainan tidak dapat dihapus. Silakan muat ulang halaman dan coba lagi.
+            </div>
+        <?php endif; ?>
+
         <?php if (!$migrationReady): ?>
             <div class="notice">
                 Database multi-cabang belum disiapkan. Backup database, lalu jalankan
@@ -569,6 +590,11 @@ function e($value) {
                                         </span>
                                         <a class="btn btn-warning btn-sm" href="game.php?id=<?= (int) $game['id_permainan'] ?>#editModal">Atur Hadiah</a>
                                         <a class="btn btn-primary btn-sm" href="game.php?id=<?= (int) $game['id_permainan'] ?>">Mainkan</a>
+                                        <form class="delete-form" action="delete_game.php" method="POST" onsubmit="return confirm('Hapus permainan ini? Seluruh daftar hadiah dan riwayatnya juga akan dihapus. Tindakan ini tidak bisa dibatalkan.');">
+                                            <input type="hidden" name="id_permainan" value="<?= (int) $game['id_permainan'] ?>">
+                                            <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+                                            <button class="btn btn-danger btn-sm" type="submit">Hapus</button>
+                                        </form>
                                     </div>
                                 </article>
                             <?php endforeach; ?>
