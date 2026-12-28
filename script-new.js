@@ -33,15 +33,18 @@ const toyColors = [
   "purple",
 ];
 
-// Acak daftar warna satu kali agar setiap warna hanya dipakai sekali.
-const shuffledToyColors = [...toyColors];
-for (let i = shuffledToyColors.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [shuffledToyColors[i], shuffledToyColors[j]] = [
-    shuffledToyColors[j],
-    shuffledToyColors[i],
-  ];
-}
+// Fisher-Yates shuffle: acak tanpa menggandakan item.
+const shuffleArray = (items) => {
+  const shuffled = [...items];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+};
+
+// Enam warna berbeda, masing-masing dipakai tepat satu kali.
+const shuffledToyColors = shuffleArray(toyColors);
 
 const toys = {
   beauty: { w: 32 * m, h: 32 * m, colors: toyColors },
@@ -67,9 +70,8 @@ const applyToyColor = (element, color) => {
   }
 };
 
-const sortedToys = [...Object.keys(toys), ...Object.keys(toys)].sort(
-  () => 0.5 - Math.random(),
-)
+// Ambil enam jenis keranjang yang berbeda. Jangan gandakan daftar jenisnya.
+const sortedToys = shuffleArray(Object.keys(toys));
 
 const cornerBuffer = 16
 
@@ -237,20 +239,18 @@ class Toy extends WorldObject {
 
     const { colors, ...size } = toyConfig;
 
-    // Zigzag layout: 3 kolom, 2 baris
-    // Baris genap (0): posisi normal, baris ganjil (1): geser setengah kolom
+    // Tata letak 3 kolom x 2 baris; semua keranjang tetap di dalam layar.
     const cols = 3
     const col = props.index % cols
     const row = Math.floor(props.index / cols)
     const colWidth = (machineWidth - cornerBuffer * 2) / cols
-    const zigzagOffset = row % 2 === 1 ? colWidth / 2 : 0
     const rowSpacing = size.h + 18
 
     super({
       el: Object.assign(document.createElement('div'), {
         className: `toy pix ${toyType}`,
       }),
-      x: cornerBuffer + col * colWidth + zigzagOffset + colWidth / 2 - size.w / 2 + randomN(-6, 6),
+      x: cornerBuffer + col * colWidth + colWidth / 2 - size.w / 2 + randomN(-6, 6),
       y: (machineBottomTop - machineTop) - size.h - row * rowSpacing + 15 + randomN(-4, 4),
       z: 0,
       toyType,
