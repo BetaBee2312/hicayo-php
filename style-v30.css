@@ -24,7 +24,7 @@ body {
     url(gambar/bg.png);
 
   background-size: cover;
-  background-position: center, center, center calc(100% - 90px);
+  background-position: center, center, center calc(100% - 60px);
   background-repeat: no-repeat;
 
   /* Efek kaca: overlay tipis */
