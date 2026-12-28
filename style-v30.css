@@ -22,7 +22,7 @@ body {
   background: 
     radial-gradient(ellipse at 50% 30%, rgba(100,220,255,0.18) 0%, transparent 60%),
     radial-gradient(ellipse at 20% 80%, rgba(80,200,120,0.12) 0%, transparent 50%),
-    url(keranjang/bg.png);
+    url(gambar/bg.png);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

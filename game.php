@@ -64,10 +64,10 @@ $hadiahUtama=[];$hadiahUmum=[];while($row=$query->fetch_assoc()){if($row['katego
     </div>
     <div class="running-text-container">
     <div class="running-text">
-        <img src="gambar/icon.png" style="width:40px"> <?= htmlspecialchars($permainan['nama_cabang'],ENT_QUOTES,'UTF-8') ?> · Selamat bermain Hi! Cayo <img src="gambar/icon.png" style="width:40px">
+        <img src="gambar/icon.png" style="width:40px"> Setiap Belanja senilai Rp. 150.000 dapat mengikuti Games Hi! Cayo *tidak berlaku kelipatan <img src="gambar/icon.png" style="width:40px">
     </div>
     <div class="running-text">
-        <img src="gambar/icon.png" style="width: 40px"> <?= htmlspecialchars($permainan['nama_cabang'],ENT_QUOTES,'UTF-8') ?> · Selamat bermain Hi! Cayo <img src="gambar/icon.png" style="width:40px">
+        <img src="gambar/icon.png" style="width: 40px"> Setiap Belanja senilai Rp. 150.000 dapat mengikuti Games Hi! Cayo *tidak berlaku kelipatan <img src="gambar/icon.png" style="width:40px">
     </div>
 </div>
 <!-- Tambahkan ini di body -->
