@@ -394,24 +394,7 @@ body::after {
   animation-delay: 1s;
 }
 
-.toy.beauty::after,
-.toy.bolit::after,
-.toy.bread::after,
-.toy.buming::after,
-.toy.coffee::after,
-.toy.fresh::after,
-.toy.pahe::after,
-.toy.robak::after,
-.toy.roti::after,
-.toy.teras::after,
-.toy.xpress::after,
-.toy.yoa::after {
-  --w: 44px; --h: 44px;
-  top: calc(var(--m) * -2px);
-  left: calc(var(--m) * -2px);
-  background-size: contain;
-  background-repeat: no-repeat;
-}
+/* ORIGINAL / MERAH */
 .toy.beauty::after  { background-image: url("new-kjg/kng-beauty.png"); }
 .toy.bolit::after   { background-image: url("new-kjg/kng-bolit.png"); }
 .toy.bread::after   { background-image: url("new-kjg/kng-bread.png"); }
@@ -424,6 +407,48 @@ body::after {
 .toy.teras::after   { background-image: url("new-kjg/kng-teras.png"); }
 .toy.xpress::after  { background-image: url("new-kjg/kng-xpress.png"); }
 .toy.yoa::after     { background-image: url("new-kjg/kng-yoa.png"); }
+
+/* GREEN */
+.toy.beauty[data-color="green"]::after  { background-image: url("new-kjg/kng-beauty-green.png"); }
+.toy.bolit[data-color="green"]::after   { background-image: url("new-kjg/kng-bolit-green.png"); }
+.toy.bread[data-color="green"]::after   { background-image: url("new-kjg/kng-bread-green.png"); }
+.toy.buming[data-color="green"]::after  { background-image: url("new-kjg/kng-buming-green.png"); }
+.toy.coffee[data-color="green"]::after  { background-image: url("new-kjg/kng-coffee-green.png"); }
+.toy.fresh[data-color="green"]::after   { background-image: url("new-kjg/kng-fresh-green.png"); }
+.toy.pahe[data-color="green"]::after    { background-image: url("new-kjg/kng-pahe-green.png"); }
+.toy.robak[data-color="green"]::after   { background-image: url("new-kjg/kng-robak-green.png"); }
+.toy.roti[data-color="green"]::after    { background-image: url("new-kjg/kng-roti-green.png"); }
+.toy.teras[data-color="green"]::after   { background-image: url("new-kjg/kng-teras-green.png"); }
+.toy.xpress[data-color="green"]::after  { background-image: url("new-kjg/kng-xpress-green.png"); }
+.toy.yoa[data-color="green"]::after     { background-image: url("new-kjg/kng-yoa-green.png"); }
+
+/* YELLOW */
+.toy.beauty[data-color="yellow"]::after  { background-image: url("new-kjg/kng-beauty-yellow.png"); }
+.toy.bolit[data-color="yellow"]::after   { background-image: url("new-kjg/kng-bolit-yellow.png"); }
+.toy.bread[data-color="yellow"]::after   { background-image: url("new-kjg/kng-bread-yellow.png"); }
+.toy.buming[data-color="yellow"]::after  { background-image: url("new-kjg/kng-buming-yellow.png"); }
+.toy.coffee[data-color="yellow"]::after  { background-image: url("new-kjg/kng-coffee-yellow.png"); }
+.toy.fresh[data-color="yellow"]::after   { background-image: url("new-kjg/kng-fresh-yellow.png"); }
+.toy.pahe[data-color="yellow"]::after    { background-image: url("new-kjg/kng-pahe-yellow.png"); }
+.toy.robak[data-color="yellow"]::after   { background-image: url("new-kjg/kng-robak-yellow.png"); }
+.toy.roti[data-color="yellow"]::after    { background-image: url("new-kjg/kng-roti-yellow.png"); }
+.toy.teras[data-color="yellow"]::after   { background-image: url("new-kjg/kng-teras-yellow.png"); }
+.toy.xpress[data-color="yellow"]::after  { background-image: url("new-kjg/kng-xpress-yellow.png"); }
+.toy.yoa[data-color="yellow"]::after     { background-image: url("new-kjg/kng-yoa-yellow.png"); }
+
+/* BLUE */
+.toy.beauty[data-color="blue"]::after  { background-image: url("new-kjg/kng-beauty-blue.png"); }
+.toy.bolit[data-color="blue"]::after   { background-image: url("new-kjg/kng-bolit-blue.png"); }
+.toy.bread[data-color="blue"]::after   { background-image: url("new-kjg/kng-bread-blue.png"); }
+.toy.buming[data-color="blue"]::after  { background-image: url("new-kjg/kng-buming-blue.png"); }
+.toy.coffee[data-color="blue"]::after  { background-image: url("new-kjg/kng-coffee-blue.png"); }
+.toy.fresh[data-color="blue"]::after   { background-image: url("new-kjg/kng-fresh-blue.png"); }
+.toy.pahe[data-color="blue"]::after    { background-image: url("new-kjg/kng-pahe-blue.png"); }
+.toy.robak[data-color="blue"]::after   { background-image: url("new-kjg/kng-robak-blue.png"); }
+.toy.roti[data-color="blue"]::after    { background-image: url("new-kjg/kng-roti-blue.png"); }
+.toy.teras[data-color="blue"]::after   { background-image: url("new-kjg/kng-teras-blue.png"); }
+.toy.xpress[data-color="blue"]::after  { background-image: url("new-kjg/kng-xpress-blue.png"); }
+.toy.yoa[data-color="blue"]::after     { background-image: url("new-kjg/kng-yoa-blue.png"); }
 
 .toy.selected { pointer-events: all; }
 

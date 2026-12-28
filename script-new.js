@@ -22,19 +22,32 @@ const settings = {
 const m = window.innerWidth < 768 ? 1.5 : 2; 
 
 // 2. Definisikan ulang objek toys agar menggunakan nilai m yang baru
+// Setiap jenis keranjang memiliki empat pilihan warna.
+// Warna merah memakai gambar default tanpa atribut data-color.
+const toyColors = ["red", "green", "yellow", "blue"];
+
 const toys = {
-  beauty: { w: 32 * m, h: 32 * m },
-  bolit: { w: 32 * m, h: 32 * m },
-  bread: { w: 32 * m, h: 32 * m },
-  buming: { w: 32 * m, h: 32 * m },
-  coffee: { w: 32 * m, h: 32 * m },
-  fresh: { w: 32 * m, h: 32 * m },
-  pahe: { w: 32 * m, h: 32 * m },
-  robak: { w: 32 * m, h: 32 * m },
-  roti: { w: 32 * m, h: 32 * m },
-  teras: { w: 32 * m, h: 32 * m },
-  xpress: { w: 32 * m, h: 32 * m },
-  yoa: { w: 32 * m, h: 32 * m },
+  beauty: { w: 32 * m, h: 32 * m, colors: toyColors },
+  bolit:  { w: 32 * m, h: 32 * m, colors: toyColors },
+  bread:  { w: 32 * m, h: 32 * m, colors: toyColors },
+  buming: { w: 32 * m, h: 32 * m, colors: toyColors },
+  coffee: { w: 32 * m, h: 32 * m, colors: toyColors },
+  fresh:  { w: 32 * m, h: 32 * m, colors: toyColors },
+  pahe:   { w: 32 * m, h: 32 * m, colors: toyColors },
+  robak:  { w: 32 * m, h: 32 * m, colors: toyColors },
+  roti:   { w: 32 * m, h: 32 * m, colors: toyColors },
+  teras:  { w: 32 * m, h: 32 * m, colors: toyColors },
+  xpress: { w: 32 * m, h: 32 * m, colors: toyColors },
+  yoa:    { w: 32 * m, h: 32 * m, colors: toyColors },
+};
+
+// Terapkan warna ke elemen keranjang sesuai selector CSS data-color.
+const applyToyColor = (element, color) => {
+  if (color && color !== "red") {
+    element.dataset.color = color;
+  } else {
+    delete element.dataset.color;
+  }
 };
 
 const sortedToys = [...Object.keys(toys), ...Object.keys(toys)].sort(
@@ -199,8 +212,14 @@ class WorldObject {
 
 class Toy extends WorldObject {
   constructor(props) {
-    const toyType = sortedToys[props.index]
-    const size = toys[toyType]
+    const toyType = sortedToys[props.index];
+    const toyConfig = toys[toyType];
+
+    const toyColor = toyConfig.colors[
+      randomN(0, toyConfig.colors.length - 1)
+    ];
+
+    const { colors, ...size } = toyConfig;
 
     // Zigzag layout: 3 kolom, 2 baris
     // Baris genap (0): posisi normal, baris ganjil (1): geser setengah kolom
@@ -219,9 +238,13 @@ class Toy extends WorldObject {
       y: (machineBottomTop - machineTop) - size.h - row * rowSpacing + 15 + randomN(-4, 4),
       z: 0,
       toyType,
+      toyColor,
       ...size,
       ...props,
     })
+
+    // Warna diterapkan langsung ke boneka yang berada di mesin.
+    applyToyColor(this.el, this.toyColor)
     elements.box.append(this.el)
     const toy = this
 
@@ -249,14 +272,19 @@ class Toy extends WorldObject {
     toy.el.classList.add('display')
     elements.clawMachine.classList.add('show-overlay')
     settings.collectedNumber++
-    elements.collectionBox.appendChild(
-      Object.assign(document.createElement('div'), {
-        className: `toy-wrapper ${
-          settings.collectedNumber > 6 ? 'squeeze-in' : ''
-        }`,
-        innerHTML: `<div class="toy pix ${toy.toyType}"></div>`,
-      }),
-    )
+
+    // Buat salinan boneka untuk kotak koleksi dan pertahankan warnanya.
+    const wrapper = document.createElement('div')
+    wrapper.className = `toy-wrapper ${
+      settings.collectedNumber > 6 ? 'squeeze-in' : ''
+    }`
+
+    const collectedToy = document.createElement('div')
+    collectedToy.className = `toy pix ${toy.toyType}`
+    applyToyColor(collectedToy, toy.toyColor)
+
+    wrapper.appendChild(collectedToy)
+    elements.collectionBox.appendChild(wrapper)
     setTimeout(() => {
       elements.clawMachine.classList.remove('show-overlay')
       if (!document.querySelector('.selected'))
