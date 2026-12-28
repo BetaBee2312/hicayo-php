@@ -21,10 +21,6 @@ $hadiahUtama=[];$hadiahUmum=[];while($row=$query->fetch_assoc()){if($row['katego
   </head>
   <body>
     <button id="openEdit" class="btn-edit">Edit Hadiah</button>
-      <div class="top-icons">
-        <img src="gambar/icon.png" class="top-icon">
-        <img src="keranjang/claw-icon.png" class="top-icon">
-      </div>
     <div class="wrapper">
       <div class="collection-box pix"></div>
       <div class="claw-machine">
