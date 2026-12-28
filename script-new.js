@@ -22,7 +22,7 @@ const settings = {
 const m = window.innerWidth < 768 ? 1.5 : 2; 
 
 // 2. Definisikan ulang objek toys agar menggunakan nilai m yang baru
-// Gunakan enam warna untuk enam keranjang.
+// Gunakan lima warna untuk lima keranjang.
 // Warna merah memakai gambar default tanpa atribut data-color.
 const toyColors = [
   "red",
@@ -30,7 +30,6 @@ const toyColors = [
   "yellow",
   "blue",
   "orange",
-  "purple",
 ];
 
 // Fisher-Yates shuffle: acak tanpa menggandakan item.
@@ -43,7 +42,7 @@ const shuffleArray = (items) => {
   return shuffled;
 };
 
-// Enam warna berbeda, masing-masing dipakai tepat satu kali.
+// Lima warna berbeda, masing-masing dipakai tepat satu kali.
 const shuffledToyColors = shuffleArray(toyColors);
 
 const toys = {
@@ -70,7 +69,7 @@ const applyToyColor = (element, color) => {
   }
 };
 
-// Ambil enam jenis keranjang yang berbeda. Jangan gandakan daftar jenisnya.
+// Ambil lima jenis keranjang yang berbeda. Jangan gandakan daftar jenisnya.
 const sortedToys = shuffleArray(Object.keys(toys));
 
 const cornerBuffer = 16
@@ -239,18 +238,20 @@ class Toy extends WorldObject {
 
     const { colors, ...size } = toyConfig;
 
-    // Tata letak 3 kolom x 2 baris; semua keranjang tetap di dalam layar.
+    // Tata letak zigzag: 3 keranjang di baris bawah, 2 di baris atas.
+    // Baris atas digeser setengah kolom agar posisinya berada di sela-sela.
     const cols = 3
     const col = props.index % cols
     const row = Math.floor(props.index / cols)
     const colWidth = (machineWidth - cornerBuffer * 2) / cols
+    const zigzagOffset = row % 2 === 1 ? colWidth / 2 : 0
     const rowSpacing = size.h + 18
 
     super({
       el: Object.assign(document.createElement('div'), {
         className: `toy pix ${toyType}`,
       }),
-      x: cornerBuffer + col * colWidth + colWidth / 2 - size.w / 2 + randomN(-6, 6),
+      x: cornerBuffer + col * colWidth + zigzagOffset + colWidth / 2 - size.w / 2 + randomN(-6, 6),
       y: (machineBottomTop - machineTop) - size.h - row * rowSpacing + 15 + randomN(-4, 4),
       z: 0,
       toyType,
@@ -399,7 +400,7 @@ const getClosestToy = () => {
   }
 }
 
-new Array(6).fill('').forEach((_, i) => {
+new Array(5).fill('').forEach((_, i) => {
   new Toy({ index: i })
 })
 
