@@ -22,7 +22,7 @@ const settings = {
 const m = window.innerWidth < 768 ? 1.5 : 2; 
 
 // 2. Definisikan ulang objek toys agar menggunakan nilai m yang baru
-// Setiap jenis keranjang memiliki sepuluh pilihan warna.
+// Gunakan enam warna untuk enam keranjang.
 // Warna merah memakai gambar default tanpa atribut data-color.
 const toyColors = [
   "red",
@@ -31,11 +31,17 @@ const toyColors = [
   "blue",
   "orange",
   "purple",
-  "pink",
-  "cyan",
-  "teal",
-  "lime",
 ];
+
+// Acak daftar warna satu kali agar setiap warna hanya dipakai sekali.
+const shuffledToyColors = [...toyColors];
+for (let i = shuffledToyColors.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [shuffledToyColors[i], shuffledToyColors[j]] = [
+    shuffledToyColors[j],
+    shuffledToyColors[i],
+  ];
+}
 
 const toys = {
   beauty: { w: 32 * m, h: 32 * m, colors: toyColors },
@@ -226,9 +232,8 @@ class Toy extends WorldObject {
     const toyType = sortedToys[props.index];
     const toyConfig = toys[toyType];
 
-    const toyColor = toyConfig.colors[
-      randomN(0, toyConfig.colors.length - 1)
-    ];
+    // Setiap index mendapat satu warna unik dari hasil pengacakan global.
+    const toyColor = shuffledToyColors[props.index];
 
     const { colors, ...size } = toyConfig;
 
@@ -394,7 +399,7 @@ const getClosestToy = () => {
   }
 }
 
-new Array(5).fill('').forEach((_, i) => {
+new Array(6).fill('').forEach((_, i) => {
   new Toy({ index: i })
 })
 
