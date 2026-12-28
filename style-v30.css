@@ -18,13 +18,13 @@ body {
   margin: 0;
   font-family: sans-serif;
 
-  /* Background = suasana dalam mesin: gradasi biru/hijau seperti cahaya kaca */
-  background: 
+  background:
     radial-gradient(ellipse at 50% 30%, rgba(100,220,255,0.18) 0%, transparent 60%),
     radial-gradient(ellipse at 20% 80%, rgba(80,200,120,0.12) 0%, transparent 50%),
     url(gambar/bg.png);
+
   background-size: cover;
-  background-position: center;
+  background-position: center, center, center 65%;
   background-repeat: no-repeat;
 
   /* Efek kaca: overlay tipis */
