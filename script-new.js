@@ -22,9 +22,20 @@ const settings = {
 const m = window.innerWidth < 768 ? 1.5 : 2; 
 
 // 2. Definisikan ulang objek toys agar menggunakan nilai m yang baru
-// Setiap jenis keranjang memiliki empat pilihan warna.
+// Setiap jenis keranjang memiliki sepuluh pilihan warna.
 // Warna merah memakai gambar default tanpa atribut data-color.
-const toyColors = ["red", "green", "yellow", "blue"];
+const toyColors = [
+  "red",
+  "green",
+  "yellow",
+  "blue",
+  "orange",
+  "purple",
+  "pink",
+  "cyan",
+  "teal",
+  "lime",
+];
 
 const toys = {
   beauty: { w: 32 * m, h: 32 * m, colors: toyColors },

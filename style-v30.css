@@ -395,60 +395,237 @@ body::after {
 }
 
 /* ORIGINAL / MERAH */
-.toy.beauty::after  { background-image: url("new-kjg/kng-beauty.png"); }
-.toy.bolit::after   { background-image: url("new-kjg/kng-bolit.png"); }
-.toy.bread::after   { background-image: url("new-kjg/kng-bread.png"); }
-.toy.buming::after  { background-image: url("new-kjg/kng-buming.png"); }
-.toy.coffee::after  { background-image: url("new-kjg/kng-coffee.png"); }
-.toy.fresh::after   { background-image: url("new-kjg/kng-fresh.png"); }
-.toy.pahe::after    { background-image: url("new-kjg/kng-pahe.png"); }
-.toy.robak::after   { background-image: url("new-kjg/kng-robak.png"); }
-.toy.roti::after    { background-image: url("new-kjg/kng-roti.png"); }
-.toy.teras::after   { background-image: url("new-kjg/kng-teras.png"); }
-.toy.xpress::after  { background-image: url("new-kjg/kng-xpress.png"); }
-.toy.yoa::after     { background-image: url("new-kjg/kng-yoa.png"); }
+/* UKURAN DAN POSISI */
+.toy.beauty::after,
+.toy.bolit::after,
+.toy.bread::after,
+.toy.buming::after,
+.toy.coffee::after,
+.toy.fresh::after,
+.toy.pahe::after,
+.toy.robak::after,
+.toy.roti::after,
+.toy.teras::after,
+.toy.xpress::after,
+.toy.yoa::after {
+  --w: 44px;
+  --h: 44px;
+  top: calc(var(--m) * -2px);
+  left: calc(var(--m) * -2px);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-image: var(--img-red);
+}
 
-/* GREEN */
-.toy.beauty[data-color="green"]::after  { background-image: url("new-kjg/kng-beauty-green.png"); }
-.toy.bolit[data-color="green"]::after   { background-image: url("new-kjg/kng-bolit-green.png"); }
-.toy.bread[data-color="green"]::after   { background-image: url("new-kjg/kng-bread-green.png"); }
-.toy.buming[data-color="green"]::after  { background-image: url("new-kjg/kng-buming-green.png"); }
-.toy.coffee[data-color="green"]::after  { background-image: url("new-kjg/kng-coffee-green.png"); }
-.toy.fresh[data-color="green"]::after   { background-image: url("new-kjg/kng-fresh-green.png"); }
-.toy.pahe[data-color="green"]::after    { background-image: url("new-kjg/kng-pahe-green.png"); }
-.toy.robak[data-color="green"]::after   { background-image: url("new-kjg/kng-robak-green.png"); }
-.toy.roti[data-color="green"]::after    { background-image: url("new-kjg/kng-roti-green.png"); }
-.toy.teras[data-color="green"]::after   { background-image: url("new-kjg/kng-teras-green.png"); }
-.toy.xpress[data-color="green"]::after  { background-image: url("new-kjg/kng-xpress-green.png"); }
-.toy.yoa[data-color="green"]::after     { background-image: url("new-kjg/kng-yoa-green.png"); }
+/* BEAUTY */
+.toy.beauty {
+  --img-red: url("new-kjg/kng-beauty.png");
+  --img-green: url("new-kjg/kng-beauty-green.png");
+  --img-yellow: url("new-kjg/kng-beauty-yellow.png");
+  --img-blue: url("new-kjg/kng-beauty-blue.png");
+  --img-orange: url("new-kjg/kng-beauty-orange.png");
+  --img-purple: url("new-kjg/kng-beauty-purple.png");
+  --img-pink: url("new-kjg/kng-beauty-pink.png");
+  --img-cyan: url("new-kjg/kng-beauty-cyan.png");
+  --img-teal: url("new-kjg/kng-beauty-teal.png");
+  --img-lime: url("new-kjg/kng-beauty-lime.png");
+}
 
-/* YELLOW */
-.toy.beauty[data-color="yellow"]::after  { background-image: url("new-kjg/kng-beauty-yellow.png"); }
-.toy.bolit[data-color="yellow"]::after   { background-image: url("new-kjg/kng-bolit-yellow.png"); }
-.toy.bread[data-color="yellow"]::after   { background-image: url("new-kjg/kng-bread-yellow.png"); }
-.toy.buming[data-color="yellow"]::after  { background-image: url("new-kjg/kng-buming-yellow.png"); }
-.toy.coffee[data-color="yellow"]::after  { background-image: url("new-kjg/kng-coffee-yellow.png"); }
-.toy.fresh[data-color="yellow"]::after   { background-image: url("new-kjg/kng-fresh-yellow.png"); }
-.toy.pahe[data-color="yellow"]::after    { background-image: url("new-kjg/kng-pahe-yellow.png"); }
-.toy.robak[data-color="yellow"]::after   { background-image: url("new-kjg/kng-robak-yellow.png"); }
-.toy.roti[data-color="yellow"]::after    { background-image: url("new-kjg/kng-roti-yellow.png"); }
-.toy.teras[data-color="yellow"]::after   { background-image: url("new-kjg/kng-teras-yellow.png"); }
-.toy.xpress[data-color="yellow"]::after  { background-image: url("new-kjg/kng-xpress-yellow.png"); }
-.toy.yoa[data-color="yellow"]::after     { background-image: url("new-kjg/kng-yoa-yellow.png"); }
+/* BOLIT */
+.toy.bolit {
+  --img-red: url("new-kjg/kng-bolit.png");
+  --img-green: url("new-kjg/kng-bolit-green.png");
+  --img-yellow: url("new-kjg/kng-bolit-yellow.png");
+  --img-blue: url("new-kjg/kng-bolit-blue.png");
+  --img-orange: url("new-kjg/kng-bolit-orange.png");
+  --img-purple: url("new-kjg/kng-bolit-purple.png");
+  --img-pink: url("new-kjg/kng-bolit-pink.png");
+  --img-cyan: url("new-kjg/kng-bolit-cyan.png");
+  --img-teal: url("new-kjg/kng-bolit-teal.png");
+  --img-lime: url("new-kjg/kng-bolit-lime.png");
+}
 
-/* BLUE */
-.toy.beauty[data-color="blue"]::after  { background-image: url("new-kjg/kng-beauty-blue.png"); }
-.toy.bolit[data-color="blue"]::after   { background-image: url("new-kjg/kng-bolit-blue.png"); }
-.toy.bread[data-color="blue"]::after   { background-image: url("new-kjg/kng-bread-blue.png"); }
-.toy.buming[data-color="blue"]::after  { background-image: url("new-kjg/kng-buming-blue.png"); }
-.toy.coffee[data-color="blue"]::after  { background-image: url("new-kjg/kng-coffee-blue.png"); }
-.toy.fresh[data-color="blue"]::after   { background-image: url("new-kjg/kng-fresh-blue.png"); }
-.toy.pahe[data-color="blue"]::after    { background-image: url("new-kjg/kng-pahe-blue.png"); }
-.toy.robak[data-color="blue"]::after   { background-image: url("new-kjg/kng-robak-blue.png"); }
-.toy.roti[data-color="blue"]::after    { background-image: url("new-kjg/kng-roti-blue.png"); }
-.toy.teras[data-color="blue"]::after   { background-image: url("new-kjg/kng-teras-blue.png"); }
-.toy.xpress[data-color="blue"]::after  { background-image: url("new-kjg/kng-xpress-blue.png"); }
-.toy.yoa[data-color="blue"]::after     { background-image: url("new-kjg/kng-yoa-blue.png"); }
+/* BREAD */
+.toy.bread {
+  --img-red: url("new-kjg/kng-bread.png");
+  --img-green: url("new-kjg/kng-bread-green.png");
+  --img-yellow: url("new-kjg/kng-bread-yellow.png");
+  --img-blue: url("new-kjg/kng-bread-blue.png");
+  --img-orange: url("new-kjg/kng-bread-orange.png");
+  --img-purple: url("new-kjg/kng-bread-purple.png");
+  --img-pink: url("new-kjg/kng-bread-pink.png");
+  --img-cyan: url("new-kjg/kng-bread-cyan.png");
+  --img-teal: url("new-kjg/kng-bread-teal.png");
+  --img-lime: url("new-kjg/kng-bread-lime.png");
+}
+
+/* BUMING */
+.toy.buming {
+  --img-red: url("new-kjg/kng-buming.png");
+  --img-green: url("new-kjg/kng-buming-green.png");
+  --img-yellow: url("new-kjg/kng-buming-yellow.png");
+  --img-blue: url("new-kjg/kng-buming-blue.png");
+  --img-orange: url("new-kjg/kng-buming-orange.png");
+  --img-purple: url("new-kjg/kng-buming-purple.png");
+  --img-pink: url("new-kjg/kng-buming-pink.png");
+  --img-cyan: url("new-kjg/kng-buming-cyan.png");
+  --img-teal: url("new-kjg/kng-buming-teal.png");
+  --img-lime: url("new-kjg/kng-buming-lime.png");
+}
+
+/* COFFEE */
+.toy.coffee {
+  --img-red: url("new-kjg/kng-coffee.png");
+  --img-green: url("new-kjg/kng-coffee-green.png");
+  --img-yellow: url("new-kjg/kng-coffee-yellow.png");
+  --img-blue: url("new-kjg/kng-coffee-blue.png");
+  --img-orange: url("new-kjg/kng-coffee-orange.png");
+  --img-purple: url("new-kjg/kng-coffee-purple.png");
+  --img-pink: url("new-kjg/kng-coffee-pink.png");
+  --img-cyan: url("new-kjg/kng-coffee-cyan.png");
+  --img-teal: url("new-kjg/kng-coffee-teal.png");
+  --img-lime: url("new-kjg/kng-coffee-lime.png");
+}
+
+/* FRESH */
+.toy.fresh {
+  --img-red: url("new-kjg/kng-fresh.png");
+  --img-green: url("new-kjg/kng-fresh-green.png");
+  --img-yellow: url("new-kjg/kng-fresh-yellow.png");
+  --img-blue: url("new-kjg/kng-fresh-blue.png");
+  --img-orange: url("new-kjg/kng-fresh-orange.png");
+  --img-purple: url("new-kjg/kng-fresh-purple.png");
+  --img-pink: url("new-kjg/kng-fresh-pink.png");
+  --img-cyan: url("new-kjg/kng-fresh-cyan.png");
+  --img-teal: url("new-kjg/kng-fresh-teal.png");
+  --img-lime: url("new-kjg/kng-fresh-lime.png");
+}
+
+/* PAHE */
+.toy.pahe {
+  --img-red: url("new-kjg/kng-pahe.png");
+  --img-green: url("new-kjg/kng-pahe-green.png");
+  --img-yellow: url("new-kjg/kng-pahe-yellow.png");
+  --img-blue: url("new-kjg/kng-pahe-blue.png");
+  --img-orange: url("new-kjg/kng-pahe-orange.png");
+  --img-purple: url("new-kjg/kng-pahe-purple.png");
+  --img-pink: url("new-kjg/kng-pahe-pink.png");
+  --img-cyan: url("new-kjg/kng-pahe-cyan.png");
+  --img-teal: url("new-kjg/kng-pahe-teal.png");
+  --img-lime: url("new-kjg/kng-pahe-lime.png");
+}
+
+/* ROBAK */
+.toy.robak {
+  --img-red: url("new-kjg/kng-robak.png");
+  --img-green: url("new-kjg/kng-robak-green.png");
+  --img-yellow: url("new-kjg/kng-robak-yellow.png");
+  --img-blue: url("new-kjg/kng-robak-blue.png");
+  --img-orange: url("new-kjg/kng-robak-orange.png");
+  --img-purple: url("new-kjg/kng-robak-purple.png");
+  --img-pink: url("new-kjg/kng-robak-pink.png");
+  --img-cyan: url("new-kjg/kng-robak-cyan.png");
+  --img-teal: url("new-kjg/kng-robak-teal.png");
+  --img-lime: url("new-kjg/kng-robak-lime.png");
+}
+
+/* ROTI */
+.toy.roti {
+  --img-red: url("new-kjg/kng-roti.png");
+  --img-green: url("new-kjg/kng-roti-green.png");
+  --img-yellow: url("new-kjg/kng-roti-yellow.png");
+  --img-blue: url("new-kjg/kng-roti-blue.png");
+  --img-orange: url("new-kjg/kng-roti-orange.png");
+  --img-purple: url("new-kjg/kng-roti-purple.png");
+  --img-pink: url("new-kjg/kng-roti-pink.png");
+  --img-cyan: url("new-kjg/kng-roti-cyan.png");
+  --img-teal: url("new-kjg/kng-roti-teal.png");
+  --img-lime: url("new-kjg/kng-roti-lime.png");
+}
+
+/* TERAS */
+.toy.teras {
+  --img-red: url("new-kjg/kng-teras.png");
+  --img-green: url("new-kjg/kng-teras-green.png");
+  --img-yellow: url("new-kjg/kng-teras-yellow.png");
+  --img-blue: url("new-kjg/kng-teras-blue.png");
+  --img-orange: url("new-kjg/kng-teras-orange.png");
+  --img-purple: url("new-kjg/kng-teras-purple.png");
+  --img-pink: url("new-kjg/kng-teras-pink.png");
+  --img-cyan: url("new-kjg/kng-teras-cyan.png");
+  --img-teal: url("new-kjg/kng-teras-teal.png");
+  --img-lime: url("new-kjg/kng-teras-lime.png");
+}
+
+/* XPRESS */
+.toy.xpress {
+  --img-red: url("new-kjg/kng-xpress.png");
+  --img-green: url("new-kjg/kng-xpress-green.png");
+  --img-yellow: url("new-kjg/kng-xpress-yellow.png");
+  --img-blue: url("new-kjg/kng-xpress-blue.png");
+  --img-orange: url("new-kjg/kng-xpress-orange.png");
+  --img-purple: url("new-kjg/kng-xpress-purple.png");
+  --img-pink: url("new-kjg/kng-xpress-pink.png");
+  --img-cyan: url("new-kjg/kng-xpress-cyan.png");
+  --img-teal: url("new-kjg/kng-xpress-teal.png");
+  --img-lime: url("new-kjg/kng-xpress-lime.png");
+}
+
+/* YOA */
+.toy.yoa {
+  --img-red: url("new-kjg/kng-yoa.png");
+  --img-green: url("new-kjg/kng-yoa-green.png");
+  --img-yellow: url("new-kjg/kng-yoa-yellow.png");
+  --img-blue: url("new-kjg/kng-yoa-blue.png");
+  --img-orange: url("new-kjg/kng-yoa-orange.png");
+  --img-purple: url("new-kjg/kng-yoa-purple.png");
+  --img-pink: url("new-kjg/kng-yoa-pink.png");
+  --img-cyan: url("new-kjg/kng-yoa-cyan.png");
+  --img-teal: url("new-kjg/kng-yoa-teal.png");
+  --img-lime: url("new-kjg/kng-yoa-lime.png");
+}
+
+
+/* PEMILIHAN WARNA */
+.toy::after {
+  background-image: var(--img-red);
+}
+
+.toy[data-color="green"]::after {
+  background-image: var(--img-green);
+}
+
+.toy[data-color="yellow"]::after {
+  background-image: var(--img-yellow);
+}
+
+.toy[data-color="blue"]::after {
+  background-image: var(--img-blue);
+}
+
+.toy[data-color="orange"]::after {
+  background-image: var(--img-orange);
+}
+
+.toy[data-color="purple"]::after {
+  background-image: var(--img-purple);
+}
+
+.toy[data-color="pink"]::after {
+  background-image: var(--img-pink);
+}
+
+.toy[data-color="cyan"]::after {
+  background-image: var(--img-cyan);
+}
+
+.toy[data-color="teal"]::after {
+  background-image: var(--img-teal);
+}
+
+.toy[data-color="lime"]::after {
+  background-image: var(--img-lime);
+}
 
 .toy.selected { pointer-events: all; }
 
